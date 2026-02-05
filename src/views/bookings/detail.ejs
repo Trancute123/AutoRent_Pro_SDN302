@@ -1,0 +1,273 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<!-- Page Header -->
+<div class="page-header" style="background: linear-gradient(135deg, #1e3a5f, #2d4a6f); padding: 2rem 0;">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0" style="background: transparent;">
+        <li class="breadcrumb-item"><a href="/" style="color: #fbbf24;">Trang chủ</a></li>
+        <li class="breadcrumb-item"><a href="/my-bookings" style="color: #fbbf24;">Đơn đặt xe</a></li>
+        <li class="breadcrumb-item active" style="color: white;">Chi tiết</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<div class="container py-4">
+  <%- include('../partials/alert') %>
+  
+  <div class="row">
+    <!-- Booking Details -->
+    <div class="col-lg-8 mb-4">
+      <div class="card shadow">
+        <div class="card-header bg-<%= 
+          booking.status === 'pending' ? 'warning' :
+          booking.status === 'confirmed' ? 'info' :
+          booking.status === 'active' ? 'primary' :
+          booking.status === 'completed' ? 'success' :
+          'secondary'
+        %>" style="color: #1e293b;">
+          <div class="d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">
+              <i class="bi bi-receipt me-2"></i>Đơn #<%= booking._id.toString().slice(-6).toUpperCase() %>
+            </h4>
+            <span class="badge bg-light text-dark fs-6"><%= booking.status.toUpperCase() %></span>
+          </div>
+        </div>
+        <div class="card-body p-4">
+          <!-- Car Info -->
+          <div class="row mb-4">
+            <div class="col-md-4">
+              <% 
+                // Tạo đường dẫn ảnh từ brand và model
+                let carImagePath = 'https://placehold.co/400x250/e2e8f0/64748b?text=Car';
+                if (booking.car?.images && booking.car.images.length > 0) {
+                  carImagePath = booking.car.images[0];
+                } else if (booking.car?.brand) {
+                  const brand = booking.car.brand.toLowerCase();
+                  let model = '';
+                  if (booking.car.model) {
+                    // Xử lý VinFast VF models (VF 8 -> vf8)
+                    if (brand === 'vinfast') {
+                      model = booking.car.model.toLowerCase().replace(/\s+/g, '').split(/\s+/)[0];
+                    } else {
+                      model = booking.car.model.toLowerCase().split(' ')[0];
+                    }
+                  }
+                  carImagePath = '/images/cars/' + brand + '-' + model + '.jpg';
+                }
+              %>
+              <img src="<%= carImagePath %>" 
+                   class="img-fluid rounded" alt="<%= booking.car?.brand %> <%= booking.car?.model %>"
+                   style="width: 100%; height: 150px; object-fit: cover;"
+                   onerror="this.onerror=null; this.src='https://placehold.co/400x250/e2e8f0/64748b?text=Car'">
+            </div>
+            <div class="col-md-8">
+              <h4><%= booking.car?.brand %> <%= booking.car?.model %> (<%= booking.car?.year %>)</h4>
+              <p class="text-muted mb-2"><i class="bi bi-card-text me-2"></i><%= booking.car?.licensePlate %></p>
+              <p class="mb-2"><i class="bi bi-geo-alt me-2"></i><%= booking.car?.location || 'N/A' %></p>
+              <div class="d-flex gap-2">
+                <span class="badge bg-light text-dark"><i class="bi bi-people me-1"></i><%= booking.car?.seats %> chỗ</span>
+                <% if (booking.car?.fuelType === 'electric') { %>
+                  <span class="badge bg-success text-white"><i class="bi bi-lightning-charge me-1"></i>Điện</span>
+                <% } else { %>
+                  <span class="badge bg-light text-dark"><i class="bi bi-gear me-1"></i><%= booking.car?.transmission === 'automatic' ? 'Số tự động' : 'Số sàn' %></span>
+                <% } %>
+              </div>
+            </div>
+          </div>
+          
+          <hr>
+          
+          <!-- Rental Period -->
+          <h5 class="mb-3"><i class="bi bi-calendar me-2"></i>Thời gian thuê</h5>
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <div class="border rounded p-3 text-center">
+                <div class="text-muted small">Ngày nhận xe</div>
+                <strong class="fs-5"><%= formatDate(booking.startDate) %></strong>
+                <div class="text-muted small"><%= booking.pickupLocation || 'N/A' %></div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="border rounded p-3 text-center">
+                <div class="text-muted small">Ngày trả xe</div>
+                <strong class="fs-5"><%= formatDate(booking.endDate) %></strong>
+                <div class="text-muted small"><%= booking.returnLocation || 'N/A' %></div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Cost Breakdown -->
+          <h5 class="mb-3"><i class="bi bi-receipt me-2"></i>Chi phí</h5>
+          <div class="bg-light p-3 rounded mb-4">
+            <div class="d-flex justify-content-between mb-2">
+              <span>Đơn giá:</span>
+              <span><%= formatCurrency(booking.pricePerDay) %>/ngày</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Số ngày thuê:</span>
+              <span><%= booking.rentalDays %> ngày</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Tiền thuê:</span>
+              <span><%= formatCurrency(booking.subtotal) %></span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Phí dịch vụ:</span>
+              <span><%= formatCurrency(booking.serviceFee) %></span>
+            </div>
+            <% if (booking.lateFee > 0) { %>
+            <div class="d-flex justify-content-between mb-2 text-danger">
+              <span>Phí trả trễ:</span>
+              <span><%= formatCurrency(booking.lateFee) %></span>
+            </div>
+            <% } %>
+            <hr>
+            <div class="d-flex justify-content-between">
+              <strong>Tổng cộng:</strong>
+              <strong class="fs-4" style="color: #ef4444;"><%= formatCurrency(booking.totalPrice) %></strong>
+            </div>
+          </div>
+          
+          <!-- Notes -->
+          <% if (booking.notes) { %>
+          <h5 class="mb-3"><i class="bi bi-chat-left-text me-2"></i>Ghi chú</h5>
+          <p class="text-muted"><%= booking.notes %></p>
+          <% } %>
+          
+          <!-- Cancellation reason -->
+          <% if (booking.status === 'cancelled' && booking.cancellationReason) { %>
+          <div class="alert alert-warning">
+            <strong>Lý do hủy:</strong> <%= booking.cancellationReason %>
+          </div>
+          <% } %>
+          
+          <!-- Actions -->
+          <% if (['pending', 'confirmed'].includes(booking.status)) { %>
+          <hr>
+          <div class="d-flex justify-content-end">
+            <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#cancelModal">
+              <i class="bi bi-x-circle me-1"></i>Hủy đặt xe
+            </button>
+          </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Sidebar -->
+    <div class="col-lg-4">
+      <!-- Status Timeline -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-header">
+          <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Trạng thái</h5>
+        </div>
+        <div class="card-body">
+          <ul class="list-unstyled mb-0">
+            <li class="d-flex mb-3">
+              <div class="me-3">
+                <i class="bi bi-check-circle-fill text-success"></i>
+              </div>
+              <div>
+                <strong>Đã tạo đơn</strong>
+                <br><small class="text-muted"><%= formatDate(booking.createdAt) %></small>
+              </div>
+            </li>
+            <% if (booking.confirmedAt) { %>
+            <li class="d-flex mb-3">
+              <div class="me-3">
+                <i class="bi bi-check-circle-fill text-success"></i>
+              </div>
+              <div>
+                <strong>Đã xác nhận</strong>
+                <br><small class="text-muted"><%= formatDate(booking.confirmedAt) %></small>
+              </div>
+            </li>
+            <% } %>
+            <% if (booking.activatedAt) { %>
+            <li class="d-flex mb-3">
+              <div class="me-3">
+                <i class="bi bi-check-circle-fill text-success"></i>
+              </div>
+              <div>
+                <strong>Đang thuê</strong>
+                <br><small class="text-muted"><%= formatDate(booking.activatedAt) %></small>
+              </div>
+            </li>
+            <% } %>
+            <% if (booking.completedAt) { %>
+            <li class="d-flex mb-3">
+              <div class="me-3">
+                <i class="bi bi-check-circle-fill text-success"></i>
+              </div>
+              <div>
+                <strong>Hoàn thành</strong>
+                <br><small class="text-muted"><%= formatDate(booking.completedAt) %></small>
+              </div>
+            </li>
+            <% } %>
+            <% if (booking.cancelledAt) { %>
+            <li class="d-flex mb-3">
+              <div class="me-3">
+                <i class="bi bi-x-circle-fill text-danger"></i>
+              </div>
+              <div>
+                <strong>Đã hủy</strong>
+                <br><small class="text-muted"><%= formatDate(booking.cancelledAt) %></small>
+              </div>
+            </li>
+            <% } %>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Owner Info -->
+      <% if (booking.car?.owner) { %>
+      <div class="card shadow-sm">
+        <div class="card-header">
+          <h5 class="mb-0"><i class="bi bi-person me-2"></i>Chủ xe</h5>
+        </div>
+        <div class="card-body">
+          <div class="d-flex align-items-center">
+            <i class="bi bi-person-circle text-primary fs-2 me-3"></i>
+            <div>
+              <strong><%= booking.car.owner.name %></strong>
+              <br><small class="text-muted"><%= booking.car.owner.phone || booking.car.owner.email %></small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<!-- Cancel Modal -->
+<div class="modal fade" id="cancelModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form action="/bookings/<%= booking._id %>/cancel" method="POST">
+        <div class="modal-header">
+          <h5 class="modal-title">Hủy đặt xe</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>Bạn có chắc chắn muốn hủy đơn đặt xe này?</p>
+          <div class="mb-3">
+            <label class="form-label">Lý do hủy</label>
+            <textarea class="form-control" name="reason" rows="3" placeholder="Nhập lý do hủy..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+          <button type="submit" class="btn btn-danger">Xác nhận hủy</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

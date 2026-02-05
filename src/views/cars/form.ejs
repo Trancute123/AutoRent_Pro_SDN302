@@ -1,0 +1,129 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">
+            <i class="bi bi-car-front me-2"></i>
+            <%= isEdit ? 'Chỉnh sửa xe' : 'Thêm xe mới' %>
+          </h4>
+        </div>
+        <div class="card-body p-4">
+          <form action="<%= action %>" method="POST">
+            <!-- Basic Info -->
+            <h5 class="mb-3"><i class="bi bi-info-circle me-2"></i>Thông tin cơ bản</h5>
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <label class="form-label">Hãng xe <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="brand" value="<%= car ? car.brand : '' %>" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Model <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="model" value="<%= car ? car.model : '' %>" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Năm sản xuất <span class="text-danger">*</span></label>
+                <input type="number" class="form-control" name="year" value="<%= car ? car.year : new Date().getFullYear() %>" min="1990" max="<%= new Date().getFullYear() + 1 %>" required>
+              </div>
+            </div>
+            
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <label class="form-label">Biển số xe <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="licensePlate" value="<%= car ? car.licensePlate : '' %>" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Màu sắc</label>
+                <input type="text" class="form-control" name="color" value="<%= car ? car.color : '' %>">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Số chỗ <span class="text-danger">*</span></label>
+                <select class="form-select" name="seats" required>
+                  <option value="4" <%= car && car.seats === 4 ? 'selected' : '' %>>4 chỗ</option>
+                  <option value="5" <%= !car || car.seats === 5 ? 'selected' : '' %>>5 chỗ</option>
+                  <option value="7" <%= car && car.seats === 7 ? 'selected' : '' %>>7 chỗ</option>
+                  <option value="16" <%= car && car.seats === 16 ? 'selected' : '' %>>16 chỗ</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label">Hộp số <span class="text-danger">*</span></label>
+                <select class="form-select" name="transmission" required>
+                  <option value="automatic" <%= !car || car.transmission === 'automatic' ? 'selected' : '' %>>Tự động</option>
+                  <option value="manual" <%= car && car.transmission === 'manual' ? 'selected' : '' %>>Số sàn</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Nhiên liệu <span class="text-danger">*</span></label>
+                <select class="form-select" name="fuelType" required>
+                  <option value="gasoline" <%= !car || car.fuelType === 'gasoline' ? 'selected' : '' %>>Xăng</option>
+                  <option value="diesel" <%= car && car.fuelType === 'diesel' ? 'selected' : '' %>>Dầu Diesel</option>
+                  <option value="electric" <%= car && car.fuelType === 'electric' ? 'selected' : '' %>>Điện</option>
+                  <option value="hybrid" <%= car && car.fuelType === 'hybrid' ? 'selected' : '' %>>Hybrid</option>
+                </select>
+              </div>
+            </div>
+            
+            <hr class="my-4">
+            
+            <!-- Pricing -->
+            <h5 class="mb-3"><i class="bi bi-currency-dollar me-2"></i>Giá thuê</h5>
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label">Giá thuê/ngày (VND) <span class="text-danger">*</span></label>
+                <input type="number" class="form-control" name="pricePerDay" value="<%= car ? car.pricePerDay : '' %>" min="0" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Giá thuê/giờ (VND)</label>
+                <input type="number" class="form-control" name="pricePerHour" value="<%= car ? car.pricePerHour : '' %>" min="0">
+              </div>
+            </div>
+            
+            <hr class="my-4">
+            
+            <!-- Location & Description -->
+            <h5 class="mb-3"><i class="bi bi-geo-alt me-2"></i>Vị trí & Mô tả</h5>
+            <div class="mb-3">
+              <label class="form-label">Vị trí</label>
+              <input type="text" class="form-control" name="location" value="<%= car ? car.location : '' %>" placeholder="VD: Hà Nội, Quận Cầu Giấy">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Mô tả xe</label>
+              <textarea class="form-control" name="description" rows="4" maxlength="2000"><%= car ? car.description : '' %></textarea>
+              <small class="text-muted">Tối đa 2000 ký tự</small>
+            </div>
+            
+            <hr class="my-4">
+            
+            <!-- Images -->
+            <h5 class="mb-3"><i class="bi bi-image me-2"></i>Hình ảnh</h5>
+            <div class="mb-3">
+              <label class="form-label">URL ảnh đại diện</label>
+              <input type="url" class="form-control" name="thumbnail" value="<%= car ? car.thumbnail : '' %>" placeholder="https://example.com/car-image.jpg">
+            </div>
+            
+            <hr class="my-4">
+            
+            <!-- Submit -->
+            <div class="d-flex gap-3">
+              <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-check-lg me-2"></i><%= isEdit ? 'Cập nhật' : 'Thêm xe' %>
+              </button>
+              <a href="/owner/cars" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-x-lg me-2"></i>Hủy
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

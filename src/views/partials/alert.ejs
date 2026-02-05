@@ -1,0 +1,31 @@
+<% if (typeof success !== 'undefined' && success) { %>
+<div class="alert alert-success alert-dismissible fade show" role="alert">
+  <i class="bi bi-check-circle me-2"></i>
+  <% if (success === 'created') { %>
+    Tạo thành công!
+  <% } else if (success === 'updated') { %>
+    Cập nhật thành công!
+  <% } else if (success === 'deleted') { %>
+    Xóa thành công!
+  <% } else if (success === 'confirmed') { %>
+    Xác nhận thành công!
+  <% } else if (success === 'activated') { %>
+    Kích hoạt thành công!
+  <% } else if (success === 'completed') { %>
+    Hoàn thành thành công!
+  <% } else if (success === 'cancelled') { %>
+    Đã hủy thành công!
+  <% } else if (success === 'status_updated') { %>
+    Cập nhật trạng thái thành công!
+  <% } else if (success === 'role_updated') { %>
+    Cập nhật vai trò thành công!
+  <% } else if (success === '1') { %>
+    Thao tác thành công!
+  <% } else if (success === 'password_changed') { %>
+    Đổi mật khẩu thành công!
+  <% } else { %>
+    <%= success %>
+  <% } %>
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+<% } %>

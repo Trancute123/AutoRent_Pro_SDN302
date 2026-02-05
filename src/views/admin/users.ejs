@@ -1,0 +1,131 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<div class="container-fluid py-4">
+  <%- include('../partials/alert') %>
+  
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2><i class="bi bi-people me-2"></i>Quản lý người dùng</h2>
+      <p class="text-muted mb-0">Tổng: <%= pagination.total %> người dùng</p>
+    </div>
+  </div>
+  
+  <!-- Filter -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <form action="/admin/users" method="GET" class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label">Tìm kiếm</label>
+          <input type="text" class="form-control" name="search" value="<%= query.search || '' %>" placeholder="Tên, email...">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Vai trò</label>
+          <select class="form-select" name="role">
+            <option value="">Tất cả</option>
+            <% Object.entries(USER_ROLES).forEach(([key, value]) => { %>
+            <option value="<%= value %>" <%= query.role === value ? 'selected' : '' %>><%= value %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Trạng thái</label>
+          <select class="form-select" name="isActive">
+            <option value="">Tất cả</option>
+            <option value="true" <%= query.isActive === 'true' ? 'selected' : '' %>>Hoạt động</option>
+            <option value="false" <%= query.isActive === 'false' ? 'selected' : '' %>>Không hoạt động</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-search me-1"></i>Lọc
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Users Table -->
+  <div class="card shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Người dùng</th>
+            <th>Email</th>
+            <th>Điện thoại</th>
+            <th>Vai trò</th>
+            <th>Trạng thái</th>
+            <th>Ngày tạo</th>
+            <th class="text-end">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(u => { %>
+          <tr>
+            <td>
+              <div class="d-flex align-items-center">
+                <i class="bi bi-person-circle text-muted fs-4 me-2"></i>
+                <strong><%= u.name %></strong>
+              </div>
+            </td>
+            <td><%= u.email %></td>
+            <td><%= u.phone || '-' %></td>
+            <td>
+              <span class="badge bg-<%= 
+                u.role === 'admin' ? 'danger' :
+                u.role === 'owner' ? 'success' :
+                'primary'
+              %>">
+                <%= u.role %>
+              </span>
+            </td>
+            <td>
+              <span class="badge bg-<%= u.isActive ? 'success' : 'secondary' %>">
+                <%= u.isActive ? 'Hoạt động' : 'Khóa' %>
+              </span>
+            </td>
+            <td><%= formatDate(u.createdAt) %></td>
+            <td class="text-end">
+              <div class="dropdown">
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                  <i class="bi bi-three-dots"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <form action="/admin/users/<%= u._id %>/toggle-status" method="POST">
+                      <button type="submit" class="dropdown-item">
+                        <i class="bi bi-<%= u.isActive ? 'lock' : 'unlock' %> me-2"></i>
+                        <%= u.isActive ? 'Khóa tài khoản' : 'Mở khóa' %>
+                      </button>
+                    </form>
+                  </li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li>
+                    <form action="/admin/users/<%= u._id %>/role" method="POST" class="px-3 py-2">
+                      <label class="form-label small">Đổi vai trò:</label>
+                      <select name="role" class="form-select form-select-sm mb-2">
+                        <% Object.entries(USER_ROLES).forEach(([key, value]) => { %>
+                        <option value="<%= value %>" <%= u.role === value ? 'selected' : '' %>><%= value %></option>
+                        <% }) %>
+                      </select>
+                      <button type="submit" class="btn btn-sm btn-primary w-100">Cập nhật</button>
+                    </form>
+                  </li>
+                </ul>
+              </div>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <div class="mt-4">
+    <%- include('../partials/pagination') %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

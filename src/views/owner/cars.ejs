@@ -1,0 +1,129 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<div class="container py-4">
+  <%- include('../partials/alert') %>
+  
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2><i class="bi bi-car-front me-2"></i>Xe của tôi</h2>
+      <p class="text-muted mb-0">Quản lý danh sách xe cho thuê</p>
+    </div>
+    <a href="/owner/cars/new" class="btn btn-primary">
+      <i class="bi bi-plus-lg me-1"></i>Thêm xe mới
+    </a>
+  </div>
+  
+  <!-- Stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card bg-primary text-white">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h3 class="mb-0"><%= pagination.total %></h3>
+              <span>Tổng số xe</span>
+            </div>
+            <i class="bi bi-car-front fs-1 opacity-50"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card bg-success text-white">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h3 class="mb-0"><%= cars.filter(c => c.status === 'available').length %></h3>
+              <span>Đang sẵn sàng</span>
+            </div>
+            <i class="bi bi-check-circle fs-1 opacity-50"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card bg-info text-white">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h3 class="mb-0"><%= cars.filter(c => c.status === 'rented').length %></h3>
+              <span>Đang cho thuê</span>
+            </div>
+            <i class="bi bi-calendar-check fs-1 opacity-50"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Car List -->
+  <% if (cars && cars.length > 0) { %>
+  <div class="card shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Xe</th>
+            <th>Biển số</th>
+            <th>Giá/ngày</th>
+            <th>Trạng thái</th>
+            <th>Lượt thuê</th>
+            <th class="text-end">Xem</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% cars.forEach(car => { %>
+          <tr>
+            <td>
+              <div class="d-flex align-items-center">
+                <img src="<%= (car.images && car.images.length > 0) ? car.images[0] : '/images/default-car.png' %>" class="rounded me-3" width="60" height="40" style="object-fit: cover;" alt="">
+                <div>
+                  <strong><%= car.brand %> <%= car.model %></strong>
+                  <br><small class="text-muted"><%= car.year %> | <%= car.seats %> chỗ</small>
+                </div>
+              </div>
+            </td>
+            <td><code><%= car.licensePlate %></code></td>
+            <td><%= formatCurrency(car.pricePerDay) %></td>
+            <td>
+              <span class="badge bg-<%= 
+                car.status === 'available' ? 'success' :
+                car.status === 'rented' ? 'info' :
+                car.status === 'pending' ? 'warning' :
+                car.status === 'maintenance' ? 'secondary' :
+                'danger'
+              %>">
+                <%= car.status %>
+              </span>
+            </td>
+            <td><%= car.totalBookings || 0 %></td>
+            <td class="text-end">
+              <a href="/cars/<%= car._id %>" class="btn btn-sm btn-outline-primary" title="Xem">
+                <i class="bi bi-eye"></i>
+              </a>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <div class="mt-4">
+    <%- include('../partials/pagination') %>
+  </div>
+  <% } else { %>
+  <div class="text-center py-5">
+    <i class="bi bi-car-front text-muted" style="font-size: 5rem;"></i>
+    <h4 class="mt-3 text-muted">Bạn chưa có xe nào</h4>
+    <p class="text-muted">Đăng xe ngay để bắt đầu kinh doanh!</p>
+    <a href="/owner/cars/new" class="btn btn-primary">
+      <i class="bi bi-plus-lg me-1"></i>Thêm xe mới
+    </a>
+  </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký - AutoRent Pro</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="auth-container" style="padding: 2rem 1rem;">
+  <div class="auth-card" style="max-width: 500px;">
+    <div class="auth-header">
+      <a href="/" class="text-decoration-none">
+        <div class="d-flex align-items-center justify-content-center gap-2 mb-3">
+          <i class="bi bi-car-front-fill fs-2" style="color: var(--warning);"></i>
+          <span class="fs-4 fw-800" style="color: var(--gray-900);">AutoRent Pro</span>
+        </div>
+      </a>
+      <h1>Đăng Ký Tài Khoản</h1>
+      <p>Tham gia cùng hàng nghìn người dùng</p>
+    </div>
+    
+    <%- include('../partials/alert') %>
+    
+    <form action="/register" method="POST">
+      <div class="row">
+        <div class="col-12 mb-3">
+          <label for="name" class="form-label">Họ và tên <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text bg-transparent">
+              <i class="bi bi-person" style="color: var(--primary-500);"></i>
+            </span>
+            <input type="text" class="form-control form-control-lg" id="name" name="name" 
+                   placeholder="Nguyễn Văn A" required minlength="2" maxlength="100">
+          </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+          <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text bg-transparent">
+              <i class="bi bi-envelope" style="color: var(--primary-500);"></i>
+            </span>
+            <input type="email" class="form-control form-control-lg" id="email" name="email" 
+                   placeholder="your@email.com" required>
+          </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+          <label for="phone" class="form-label">Số điện thoại</label>
+          <div class="input-group">
+            <span class="input-group-text bg-transparent">
+              <i class="bi bi-telephone" style="color: var(--primary-500);"></i>
+            </span>
+            <input type="tel" class="form-control form-control-lg" id="phone" name="phone" 
+                   placeholder="0912345678" pattern="[0-9]{10,11}">
+          </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+          <label for="password" class="form-label">Mật khẩu <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text bg-transparent">
+              <i class="bi bi-lock" style="color: var(--primary-500);"></i>
+            </span>
+            <input type="password" class="form-control form-control-lg" id="password" name="password" 
+                   placeholder="Tối thiểu 6 ký tự" required minlength="6">
+          </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+          <label for="confirmPassword" class="form-label">Xác nhận mật khẩu <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text bg-transparent">
+              <i class="bi bi-lock-fill" style="color: var(--primary-500);"></i>
+            </span>
+            <input type="password" class="form-control form-control-lg" id="confirmPassword" 
+                   placeholder="Nhập lại mật khẩu" required minlength="6">
+          </div>
+        </div>
+      </div>
+      
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Bạn muốn</label>
+        <div class="row g-3">
+          <div class="col-6">
+            <input class="btn-check" type="radio" name="role" id="roleCustomer" value="customer" checked>
+            <label class="btn btn-outline-primary w-100 py-3" for="roleCustomer">
+              <i class="bi bi-person-fill d-block fs-4 mb-1"></i>
+              <span class="fw-semibold">Thuê xe</span>
+            </label>
+          </div>
+          <div class="col-6">
+            <input class="btn-check" type="radio" name="role" id="roleOwner" value="owner">
+            <label class="btn btn-outline-success w-100 py-3" for="roleOwner">
+              <i class="bi bi-car-front-fill d-block fs-4 mb-1"></i>
+              <span class="fw-semibold">Cho thuê xe</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mb-4 form-check">
+        <input type="checkbox" class="form-check-input" id="terms" required>
+        <label class="form-check-label small" for="terms">
+          Tôi đồng ý với <a href="#">Điều khoản sử dụng</a> và 
+          <a href="#">Chính sách bảo mật</a>
+        </label>
+      </div>
+      
+      <button type="submit" class="btn btn-gradient btn-lg w-100 mb-3">
+        <i class="bi bi-person-plus me-2"></i>Đăng Ký Ngay
+      </button>
+    </form>
+    
+    <div class="text-center mt-4">
+      <p class="mb-0" style="color: var(--gray-500);">
+        Đã có tài khoản? 
+        <a href="/login" class="fw-semibold">Đăng nhập</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.querySelector('form').addEventListener('submit', function(e) {
+  const password = document.getElementById('password').value;
+  const confirmPassword = document.getElementById('confirmPassword').value;
+  
+  if (password !== confirmPassword) {
+    e.preventDefault();
+    alert('Mật khẩu xác nhận không khớp!');
+  }
+});
+</script>
+</body>
+</html>

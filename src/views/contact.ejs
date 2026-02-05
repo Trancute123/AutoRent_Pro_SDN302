@@ -1,0 +1,99 @@
+<%- include('./partials/head') %>
+<%- include('./partials/navbar') %>
+
+<div class="container py-5">
+  <%- include('./partials/alert') %>
+  
+  <div class="row">
+    <div class="col-lg-6">
+      <h1 class="mb-4"><i class="bi bi-telephone me-2"></i>Liên hệ</h1>
+      
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title">Thông tin liên hệ</h5>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-3">
+              <i class="bi bi-geo-alt text-primary me-2"></i>
+              <strong>Địa chỉ:</strong> 123 Nguyễn Văn A, Quận 1, TP.HCM
+            </li>
+            <li class="mb-3">
+              <i class="bi bi-telephone text-primary me-2"></i>
+              <strong>Hotline:</strong> 1900 xxxx xxx
+            </li>
+            <li class="mb-3">
+              <i class="bi bi-envelope text-primary me-2"></i>
+              <strong>Email:</strong> support@autorentpro.vn
+            </li>
+            <li class="mb-3">
+              <i class="bi bi-clock text-primary me-2"></i>
+              <strong>Giờ làm việc:</strong> 8:00 - 22:00 (Thứ 2 - Chủ nhật)
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Theo dõi chúng tôi</h5>
+          <div class="d-flex gap-3">
+            <a href="#" class="btn btn-outline-primary">
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a href="#" class="btn btn-outline-info">
+              <i class="bi bi-twitter"></i>
+            </a>
+            <a href="#" class="btn btn-outline-danger">
+              <i class="bi bi-youtube"></i>
+            </a>
+            <a href="#" class="btn btn-outline-dark">
+              <i class="bi bi-tiktok"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-lg-6">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Gửi tin nhắn</h5>
+          <form action="/contact" method="POST">
+            <div class="mb-3">
+              <label class="form-label">Họ tên <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" name="name" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email <span class="text-danger">*</span></label>
+              <input type="email" class="form-control" name="email" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Số điện thoại</label>
+              <input type="tel" class="form-control" name="phone">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Chủ đề <span class="text-danger">*</span></label>
+              <select class="form-select" name="subject" required>
+                <option value="">-- Chọn chủ đề --</option>
+                <option value="booking">Hỗ trợ đặt xe</option>
+                <option value="owner">Đăng ký chủ xe</option>
+                <option value="payment">Thanh toán</option>
+                <option value="complaint">Khiếu nại</option>
+                <option value="other">Khác</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Nội dung <span class="text-danger">*</span></label>
+              <textarea class="form-control" name="message" rows="5" required placeholder="Mô tả chi tiết vấn đề của bạn..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+              <i class="bi bi-send me-1"></i>Gửi tin nhắn
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('./partials/footer') %>
+<%- include('./partials/scripts') %>

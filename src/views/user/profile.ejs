@@ -1,0 +1,77 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<div class="container py-4">
+  <%- include('../partials/alert') %>
+  
+  <div class="row">
+    <div class="col-lg-8 mx-auto">
+      <div class="card shadow">
+        <div class="card-header" style="background-color: #fbbf24;">
+          <h4 class="mb-0 text-dark"><i class="bi bi-person me-2"></i>Hồ sơ của tôi</h4>
+        </div>
+        <div class="card-body p-4">
+          <form action="/profile" method="POST">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Họ và tên <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="name" value="<%= profile.name %>" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" value="<%= profile.email %>" disabled>
+                <small class="text-muted">Email không thể thay đổi</small>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Số điện thoại</label>
+                <input type="tel" class="form-control" name="phone" value="<%= profile.phone || '' %>" pattern="[0-9]{10,11}">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Vai trò</label>
+                <input type="text" class="form-control" value="<%= profile.role %>" disabled>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Địa chỉ</label>
+                <textarea class="form-control" name="address" rows="2"><%= profile.address || '' %></textarea>
+              </div>
+            </div>
+            
+            <hr class="my-4">
+            
+            <div class="d-flex justify-content-end">
+              <button type="submit" class="btn" style="background-color: #fbbf24; color: #000;">
+                <i class="bi bi-check-lg me-1"></i>Lưu thay đổi
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Account Info -->
+      <div class="card shadow mt-4">
+        <div class="card-header">
+          <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i>Thông tin tài khoản</h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6">
+              <p class="mb-2"><strong>ID:</strong> <%= profile._id %></p>
+              <p class="mb-2"><strong>Ngày tạo:</strong> <%= formatDate(profile.createdAt) %></p>
+            </div>
+            <div class="col-md-6">
+              <p class="mb-2"><strong>Trạng thái:</strong> 
+                <span class="badge bg-<%= profile.isActive ? 'success' : 'danger' %>">
+                  <%= profile.isActive ? 'Hoạt động' : 'Không hoạt động' %>
+                </span>
+              </p>
+              <p class="mb-0"><strong>Cập nhật lần cuối:</strong> <%= formatDate(profile.updatedAt) %></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

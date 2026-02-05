@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập - AutoRent Pro</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <a href="/" class="text-decoration-none">
+        <div class="d-flex align-items-center justify-content-center gap-2 mb-3">
+          <i class="bi bi-car-front-fill fs-2" style="color: var(--warning);"></i>
+          <span class="fs-4 fw-800" style="color: var(--gray-900);">AutoRent Pro</span>
+        </div>
+      </a>
+      <h1>Đăng Nhập</h1>
+      <p>Chào mừng bạn quay trở lại!</p>
+    </div>
+    
+    <%- include('../partials/alert') %>
+    
+    <form action="/login" method="POST">
+      <input type="hidden" name="redirect" value="<%= redirect %>">
+      
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <div class="input-group">
+          <span class="input-group-text bg-transparent">
+            <i class="bi bi-envelope" style="color: var(--primary-500);"></i>
+          </span>
+          <input type="email" class="form-control form-control-lg" id="email" name="email" 
+                 placeholder="your@email.com" required autofocus>
+        </div>
+      </div>
+      
+      <div class="mb-3">
+        <label for="password" class="form-label">Mật khẩu</label>
+        <div class="input-group">
+          <span class="input-group-text bg-transparent">
+            <i class="bi bi-lock" style="color: var(--primary-500);"></i>
+          </span>
+          <input type="password" class="form-control form-control-lg" id="password" name="password" 
+                 placeholder="••••••••" required minlength="6">
+        </div>
+      </div>
+      
+      <div class="mb-4 d-flex justify-content-between align-items-center">
+        <div class="form-check">
+          <input type="checkbox" class="form-check-input" id="remember" name="remember">
+          <label class="form-check-label" for="remember">Ghi nhớ đăng nhập</label>
+        </div>
+        <a href="#" class="text-decoration-none small">Quên mật khẩu?</a>
+      </div>
+      
+      <button type="submit" class="btn btn-gradient btn-lg w-100 mb-3">
+        <i class="bi bi-box-arrow-in-right me-2"></i>Đăng Nhập
+      </button>
+    </form>
+    
+    <div class="text-center mt-4">
+      <p class="mb-0" style="color: var(--gray-500);">
+        Chưa có tài khoản? 
+        <a href="/register" class="fw-semibold">Đăng ký ngay</a>
+      </p>
+    </div>
+    
+    <!-- Demo accounts -->
+    <div class="mt-4 p-3 rounded-3" style="background: var(--gray-50); border: 1px dashed var(--gray-200);">
+      <p class="small fw-semibold mb-2" style="color: var(--gray-600);">
+        <i class="bi bi-info-circle me-1"></i>Tài khoản demo:
+      </p>
+      <div class="small" style="color: var(--gray-500); line-height: 1.8;">
+        <div><strong>Admin:</strong> admin@autorent.vn / admin123</div>
+        <div><strong>Owner:</strong> owner1@autorent.vn / owner123</div>
+        <div><strong>Customer:</strong> customer1@autorent.vn / cust123</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<%- include('./partials/head') %>
+<%- include('./partials/navbar') %>
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 hero-content">
+        <!-- Badge -->
+        <div class="hero-badge">
+          <i class="bi bi-star-fill"></i>
+          <span>Nền tảng thuê xe #1 Việt Nam</span>
+        </div>
+        
+        <!-- Title -->
+        <h1 class="hero-title">
+          Thuê Xe Dễ Dàng<br>
+          <span class="highlight">An Toàn & Tiện Lợi</span>
+        </h1>
+        
+        <!-- Subtitle -->
+        <p class="hero-subtitle">
+          Khám phá hàng trăm xe VinFast và các hãng xe hàng đầu với giá tốt nhất. 
+          Đặt xe chỉ trong vài phút với AutoRent Pro.
+        </p>
+        
+        <!-- Buttons -->
+        <div class="hero-buttons">
+          <a href="/cars" class="btn btn-hero-primary btn-lg">
+            <i class="bi bi-search me-2"></i>Tìm Xe Ngay
+          </a>
+          <% if (!user) { %>
+          <a href="/register" class="btn btn-outline-light btn-lg">
+            <i class="bi bi-person-plus me-2"></i>Đăng Ký Miễn Phí
+          </a>
+          <% } %>
+        </div>
+        
+        <!-- Stats -->
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Xe cho thuê</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">10K+</div>
+            <div class="stat-label">Khách hàng</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">99%</div>
+            <div class="stat-label">Hài lòng</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-6 d-none d-lg-block hero-visual">
+        <i class="bi bi-car-front-fill hero-car-icon"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Search Box -->
+<div class="container" style="margin-top: 2rem;">
+  <div class="search-section">
+    <form action="/cars" method="GET">
+      <div class="row g-3 align-items-end">
+        <div class="col-lg-3 col-md-6">
+          <label class="form-label">
+            <i class="bi bi-search"></i> Tìm kiếm
+          </label>
+          <input type="text" class="form-control form-control-lg" name="search" 
+                 placeholder="Nhập hãng xe, model...">
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <label class="form-label">
+            <i class="bi bi-geo-alt"></i> Địa điểm
+          </label>
+          <select class="form-select form-select-lg" name="location">
+            <option value="">Tất cả</option>
+            <option value="Hà Nội">Hà Nội</option>
+            <option value="TP. Hồ Chí Minh">TP. HCM</option>
+            <option value="Đà Nẵng">Đà Nẵng</option>
+          </select>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <label class="form-label">
+            <i class="bi bi-car-front"></i> Loại xe
+          </label>
+          <select class="form-select form-select-lg" name="carType">
+            <option value="">Tất cả</option>
+            <option value="automatic">Số tự động</option>
+            <option value="manual">Số sàn</option>
+            <option value="electric">Điện</option>
+          </select>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <label class="form-label">
+            <i class="bi bi-people"></i> Số chỗ
+          </label>
+          <select class="form-select form-select-lg" name="seats">
+            <option value="">Tất cả</option>
+            <option value="4">4 chỗ</option>
+            <option value="5">5 chỗ</option>
+            <option value="7">7 chỗ</option>
+          </select>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <button type="submit" class="btn btn-search btn-lg w-100">
+            <i class="bi bi-search"></i> Tìm
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Featured Cars -->
+<section class="py-5 mt-5">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">
+        <i class="bi bi-star-fill"></i> Xe nổi bật
+      </span>
+      <h2 class="section-title">Những Chiếc Xe Được Yêu Thích</h2>
+      <p class="section-subtitle">Đa dạng lựa chọn từ VinFast điện đến các dòng xe phổ biến</p>
+    </div>
+    
+    <div class="row g-4">
+      <% if (featuredCars && featuredCars.length > 0) { %>
+        <% featuredCars.forEach(car => { %>
+        <div class="col-lg-4 col-md-6">
+          <a href="/cars/<%= car._id %>" class="text-decoration-none">
+            <div class="car-card">
+              <div class="card-img-wrapper">
+                <img src="<%= (car.images && car.images.length > 0) ? car.images[0] : ('https://placehold.co/400x250/e2e8f0/64748b?text=' + encodeURIComponent(car.brand + ' ' + car.model)) %>" 
+                     class="card-img-top" 
+                     alt="<%= car.brand %> <%= car.model %>"
+                     onerror="this.src='https://placehold.co/400x250/e2e8f0/64748b?text=Car'">
+              </div>
+              <div class="card-body">
+                <div class="car-brand"><%= car.brand %></div>
+                <div class="car-model"><%= car.model %> <%= car.year %></div>
+                
+                <p class="text-muted small mb-2">
+                  <i class="bi bi-geo-alt-fill text-danger me-1"></i><%= car.location || 'Chưa cập nhật' %>
+                </p>
+                
+                <div class="car-specs">
+                  <span class="spec-badge">
+                    <i class="bi bi-people-fill"></i> <%= car.seats %> chỗ
+                  </span>
+                  <% if (car.fuelType === 'electric') { %>
+                    <span class="electric-badge">
+                      <i class="bi bi-lightning-charge-fill"></i> Điện
+                    </span>
+                  <% } else { %>
+                    <span class="spec-badge">
+                      <i class="bi bi-gear-fill"></i> <%= car.transmission === 'automatic' ? 'Số tự động' : 'Số sàn' %>
+                    </span>
+                  <% } %>
+                </div>
+                
+                <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                  <div class="car-price" style="color: #ef4444; font-size: 1.25rem; font-weight: 700;">
+                    <%= formatCurrency(car.pricePerDay) %>
+                    <small style="color: #64748b; font-weight: 400;">/ngày</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+        <% }) %>
+      <% } else { %>
+        <div class="col-12">
+          <div class="empty-state">
+            <i class="bi bi-car-front empty-state-icon"></i>
+            <h3>Chưa có xe nào</h3>
+            <p>Hệ thống đang cập nhật xe mới. Vui lòng quay lại sau!</p>
+          </div>
+        </div>
+      <% } %>
+    </div>
+    
+    <div class="text-center mt-5">
+      <a href="/cars" class="btn btn-primary btn-lg px-5">
+        Xem Tất Cả Xe <i class="bi bi-arrow-right ms-2"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- VinFast Banner -->
+<section class="vinfast-banner">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <span class="badge bg-white text-success px-3 py-2 rounded-pill mb-3">
+          <i class="bi bi-lightning-charge-fill me-1"></i> Xe Điện VinFast
+        </span>
+        <h2 class="text-white fw-800 mb-3" style="font-size: 2.5rem;">
+          Trải Nghiệm Xe Điện VinFast
+        </h2>
+        <p class="text-white opacity-90 mb-4" style="font-size: 1.125rem; line-height: 1.8;">
+          Thuê xe điện VinFast VF e34, VF 8, VF 9 - Thân thiện môi trường, 
+          tiết kiệm chi phí, công nghệ hiện đại. Miễn phí sạc pin tại các trạm VinFast.
+        </p>
+        
+        <div class="d-flex flex-wrap gap-4 mb-4">
+          <div class="d-flex align-items-center text-white">
+            <div class="bg-white bg-opacity-25 rounded p-2 me-2">
+              <i class="bi bi-ev-station"></i>
+            </div>
+            <span>Miễn phí sạc</span>
+          </div>
+          <div class="d-flex align-items-center text-white">
+            <div class="bg-white bg-opacity-25 rounded p-2 me-2">
+              <i class="bi bi-shield-check"></i>
+            </div>
+            <span>An toàn tuyệt đối</span>
+          </div>
+          <div class="d-flex align-items-center text-white">
+            <div class="bg-white bg-opacity-25 rounded p-2 me-2">
+              <i class="bi bi-leaf"></i>
+            </div>
+            <span>Thân thiện môi trường</span>
+          </div>
+        </div>
+        
+        <a href="/cars?brand=VinFast" class="btn btn-light btn-lg px-4">
+          <i class="bi bi-lightning-charge me-2"></i>Xem Xe VinFast
+        </a>
+      </div>
+      <div class="col-lg-5 text-center d-none d-lg-block">
+        <i class="bi bi-ev-station" style="font-size: 14rem; opacity: 0.2; color: white;"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">
+        <i class="bi bi-check-circle-fill"></i> Tại sao chọn chúng tôi
+      </span>
+      <h2 class="section-title">AutoRent Pro - Đối Tác Tin Cậy</h2>
+      <p class="section-subtitle">Những lý do khiến hàng nghìn khách hàng tin tưởng chúng tôi</p>
+    </div>
+    
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon primary">
+            <i class="bi bi-shield-check"></i>
+          </div>
+          <h5 class="feature-title">An Toàn & Bảo Mật</h5>
+          <p class="feature-desc">Tất cả xe đều được kiểm tra kỹ lưỡng và có bảo hiểm đầy đủ</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon green">
+            <i class="bi bi-wallet2"></i>
+          </div>
+          <h5 class="feature-title">Giá Tốt Nhất</h5>
+          <p class="feature-desc">Cam kết giá thuê xe cạnh tranh nhất thị trường</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon yellow">
+            <i class="bi bi-clock-history"></i>
+          </div>
+          <h5 class="feature-title">Hỗ Trợ 24/7</h5>
+          <p class="feature-desc">Đội ngũ hỗ trợ luôn sẵn sàng phục vụ mọi lúc, mọi nơi</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon blue">
+            <i class="bi bi-lightning-charge"></i>
+          </div>
+          <h5 class="feature-title">Đặt Xe Nhanh</h5>
+          <p class="feature-desc">Quy trình đặt xe đơn giản, nhanh chóng chỉ trong 3 phút</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('./partials/footer') %>
+<%- include('./partials/scripts') %>

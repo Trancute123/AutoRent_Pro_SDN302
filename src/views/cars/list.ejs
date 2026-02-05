@@ -1,0 +1,156 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="/">Trang chủ</a></li>
+            <li class="breadcrumb-item active">Danh sách xe</li>
+          </ol>
+        </nav>
+        <h1><i class="bi bi-car-front me-2"></i>Danh Sách Xe Cho Thuê</h1>
+        <p>Tìm chiếc xe phù hợp với nhu cầu của bạn</p>
+      </div>
+      <div class="col-auto">
+        <span class="badge bg-warning text-dark fs-5 px-3 py-2">
+          <i class="bi bi-car-front me-1"></i> <%= pagination.total %> xe
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container py-4">
+  <%- include('../partials/alert') %>
+  
+  <!-- Filter Form -->
+  <div class="card mb-4 shadow-card rounded-xl">
+    <div class="card-body p-4">
+      <form action="/cars" method="GET" class="row g-3 align-items-end">
+        <div class="col-lg-3 col-md-6">
+          <label class="form-label fw-semibold">
+            <i class="bi bi-search me-1 text-primary"></i>Tìm kiếm
+          </label>
+          <input type="text" class="form-control form-control-lg" name="search" 
+                 value="<%= query.search || '' %>" placeholder="Hãng xe, model...">
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <label class="form-label fw-semibold">
+            <i class="bi bi-people me-1 text-primary"></i>Số chỗ
+          </label>
+          <select class="form-select form-select-lg" name="seats">
+            <option value="">Tất cả</option>
+            <option value="4" <%= query.seats === '4' ? 'selected' : '' %>>4 chỗ</option>
+            <option value="5" <%= query.seats === '5' ? 'selected' : '' %>>5 chỗ</option>
+            <option value="7" <%= query.seats === '7' ? 'selected' : '' %>>7 chỗ</option>
+          </select>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <label class="form-label fw-semibold">
+            <i class="bi bi-car-front me-1 text-primary"></i>Loại xe
+          </label>
+          <select class="form-select form-select-lg" name="carType">
+            <option value="">Tất cả</option>
+            <option value="electric" <%= query.carType === 'electric' ? 'selected' : '' %>>Xe điện</option>
+            <option value="automatic" <%= query.carType === 'automatic' ? 'selected' : '' %>>Số tự động</option>
+            <option value="manual" <%= query.carType === 'manual' ? 'selected' : '' %>>Số sàn</option>
+          </select>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <label class="form-label fw-semibold">
+            <i class="bi bi-cash me-1 text-primary"></i>Giá tối đa
+          </label>
+          <select class="form-select form-select-lg" name="maxPrice">
+            <option value="">Tất cả</option>
+            <option value="800000" <%= query.maxPrice === '800000' ? 'selected' : '' %>>≤ 800K</option>
+            <option value="1200000" <%= query.maxPrice === '1200000' ? 'selected' : '' %>>≤ 1.2 triệu</option>
+            <option value="2000000" <%= query.maxPrice === '2000000' ? 'selected' : '' %>>≤ 2 triệu</option>
+          </select>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <label class="form-label fw-semibold">
+            <i class="bi bi-sort-down me-1 text-primary"></i>Sắp xếp
+          </label>
+          <select class="form-select form-select-lg" name="sortBy">
+            <option value="createdAt" <%= query.sortBy === 'createdAt' ? 'selected' : '' %>>Mới nhất</option>
+            <option value="pricePerDay" <%= query.sortBy === 'pricePerDay' ? 'selected' : '' %>>Giá thấp</option>
+            <option value="averageRating" <%= query.sortBy === 'averageRating' ? 'selected' : '' %>>Đánh giá</option>
+          </select>
+        </div>
+        <div class="col-lg-1 col-md-6">
+          <button type="submit" class="btn btn-gradient btn-lg w-100">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Car List -->
+  <div class="row g-4">
+    <% if (cars && cars.length > 0) { %>
+      <% cars.forEach(car => { %>
+      <div class="col-lg-4 col-md-6">
+        <a href="/cars/<%= car._id %>" class="text-decoration-none">
+          <div class="car-card">
+            <div class="card-img-wrapper">
+              <span class="position-absolute top-0 end-0 m-2 badge <%= car.status === 'available' ? 'bg-success' : 'bg-warning' %>">
+                <%= car.status === 'available' ? 'Sẵn sàng' : 'Đang cho thuê' %>
+              </span>
+              <img src="<%= (car.images && car.images.length > 0) ? car.images[0] : ('https://placehold.co/400x250/e2e8f0/64748b?text=' + encodeURIComponent(car.brand + ' ' + car.model)) %>" 
+                   class="card-img-top" 
+                   alt="<%= car.brand %> <%= car.model %>"
+                   onerror="this.src='https://placehold.co/400x250/e2e8f0/64748b?text=Car'">
+            </div>
+            <div class="card-body">
+              <div class="car-brand"><%= car.brand %></div>
+              <div class="car-model"><%= car.model %> <%= car.year %></div>
+              
+              <p class="text-muted small mb-2">
+                <i class="bi bi-geo-alt-fill text-danger me-1"></i><%= car.location || 'Chưa cập nhật' %>
+              </p>
+              
+              <div class="car-specs">
+                <span class="spec-badge">
+                  <i class="bi bi-people-fill"></i> <%= car.seats %> chỗ
+                </span>
+                <span class="spec-badge">
+                  <i class="bi bi-gear-fill"></i> <%= car.fuelType === 'electric' ? 'Điện' : (car.transmission === 'automatic' ? 'Số tự động' : 'Số sàn') %>
+                </span>
+              </div>
+              
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                <div class="car-price">
+                  <%= formatCurrency(car.pricePerDay) %>
+                  <small class="text-muted">/ngày</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <% }) %>
+    <% } else { %>
+      <div class="col-12">
+        <div class="empty-state">
+          <i class="bi bi-car-front empty-state-icon"></i>
+          <h3>Không tìm thấy xe nào</h3>
+          <p>Hãy thử thay đổi bộ lọc để tìm xe phù hợp</p>
+          <a href="/cars" class="btn btn-primary btn-lg">Xem tất cả xe</a>
+        </div>
+      </div>
+    <% } %>
+  </div>
+  
+  <!-- Pagination -->
+  <div class="mt-5">
+    <%- include('../partials/pagination') %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

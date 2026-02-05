@@ -1,0 +1,185 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="/">Trang chủ</a></li>
+        <li class="breadcrumb-item"><a href="/cars">Danh sách xe</a></li>
+        <li class="breadcrumb-item active"><%= car.brand %> <%= car.model %></li>
+      </ol>
+    </nav>
+    <h1><%= car.brand %> <%= car.model %> <%= car.year %></h1>
+    <p><i class="bi bi-geo-alt-fill me-1"></i><%= car.location || 'Chưa cập nhật vị trí' %></p>
+  </div>
+</div>
+
+<div class="container py-4">
+  <div class="row g-4">
+    <!-- Car Images -->
+    <div class="col-lg-7">
+      <div class="card rounded-xl overflow-hidden shadow-card">
+        <div class="position-relative">
+          <% if (car.brand === 'VinFast') { %>
+            <span class="vinfast-badge" style="top: 1rem; left: 1rem; right: auto;">
+              <i class="bi bi-lightning-charge-fill"></i> VinFast
+            </span>
+          <% } %>
+          <img src="<%= (car.images && car.images.length > 0) ? car.images[0] : ('https://placehold.co/800x500/e2e8f0/64748b?text=' + encodeURIComponent(car.brand + ' ' + car.model)) %>" 
+               class="card-img-top" 
+               alt="<%= car.brand %> <%= car.model %>" 
+               style="height: 400px; object-fit: cover;"
+               onerror="this.src='https://placehold.co/800x500/e2e8f0/64748b?text=Car'">
+        </div>
+        <% if (car.images && car.images.length > 0) { %>
+        <div class="card-body">
+          <div class="row g-2">
+            <% car.images.slice(0, 4).forEach(img => { %>
+            <div class="col-3">
+              <img src="<%= img %>" class="img-fluid rounded" alt="Car image" style="height: 80px; width: 100%; object-fit: cover;">
+            </div>
+            <% }) %>
+          </div>
+        </div>
+        <% } %>
+      </div>
+      
+      <!-- Description -->
+      <div class="card rounded-xl shadow-card mt-4">
+        <div class="card-body p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-file-text me-2" style="color: var(--primary-500);"></i>Mô tả</h5>
+          <p class="mb-0" style="color: var(--gray-600); line-height: 1.8;">
+            <%= car.description || 'Chưa có mô tả chi tiết về xe này.' %>
+          </p>
+          
+          <% if (car.features && car.features.length > 0) { %>
+          <hr class="my-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-check-circle me-2" style="color: var(--success);"></i>Tiện ích</h5>
+          <div class="row">
+            <% car.features.forEach(feature => { %>
+            <div class="col-md-4 col-6 mb-2">
+              <div class="d-flex align-items-center">
+                <i class="bi bi-check2-circle me-2" style="color: var(--success);"></i>
+                <span><%= feature %></span>
+              </div>
+            </div>
+            <% }) %>
+          </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Car Info & Booking -->
+    <div class="col-lg-5">
+      <div class="card rounded-xl shadow-card">
+        <div class="card-body p-4">
+          <!-- Header -->
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <div class="car-brand"><%= car.brand %></div>
+              <h3 class="fw-800 mb-1" style="color: var(--gray-900);"><%= car.model %></h3>
+              <span style="color: var(--gray-500);">Năm <%= car.year %></span>
+            </div>
+            <span class="badge <%= car.status === 'available' ? 'bg-success' : 'bg-warning' %> px-3 py-2">
+              <%= car.status === 'available' ? '✓ Sẵn sàng' : 'Đang thuê' %>
+            </span>
+          </div>
+          
+          <!-- Price Box -->
+          <div class="p-4 rounded-xl mb-4" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+            <div class="d-flex justify-content-between align-items-center">
+              <span style="color: #64748b; font-weight: 600;">Giá thuê</span>
+              <div class="text-end">
+                <span class="fs-2 fw-800" style="color: #ef4444;"><%= formatCurrency(car.pricePerDay) %></span>
+                <span style="color: #64748b;">/ngày</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Specs Grid -->
+          <div class="row g-3 mb-4">
+            <div class="col-4">
+              <div class="p-3 text-center" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px;">
+                <i class="bi bi-calendar3 d-block fs-4 mb-1" style="color: #1e3a5f;"></i>
+                <div class="small" style="color: #64748b;">Năm SX</div>
+                <strong style="color: #1e293b;"><%= car.year %></strong>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 text-center" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px;">
+                <i class="bi bi-people d-block fs-4 mb-1" style="color: #1e3a5f;"></i>
+                <div class="small" style="color: #64748b;">Số chỗ</div>
+                <strong style="color: #1e293b;"><%= car.seats %> chỗ</strong>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 text-center" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px;">
+                <i class="bi bi-<%= car.fuelType === 'electric' ? 'lightning-charge' : 'gear' %> d-block fs-4 mb-1" style="color: #1e3a5f;"></i>
+                <div class="small" style="color: #64748b;">Loại xe</div>
+                <strong style="color: #1e293b;"><%= car.fuelType === 'electric' ? 'Điện' : (car.transmission === 'automatic' ? 'Số tự động' : 'Số sàn') %></strong>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Owner Info -->
+          <% if (car.owner) { %>
+          <div class="d-flex align-items-center gap-3 p-3 rounded-lg mb-4" style="background: var(--gray-50);">
+            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: var(--primary-100);">
+              <i class="bi bi-person fs-4" style="color: var(--primary-600);"></i>
+            </div>
+            <div>
+              <div class="fw-semibold"><%= car.owner.name %></div>
+              <small style="color: var(--gray-500);"><i class="bi bi-telephone me-1"></i><%= car.owner.phone || car.owner.email %></small>
+            </div>
+          </div>
+          <% } %>
+          
+          <!-- Book Button -->
+          <% if (car.status === 'available') { %>
+            <% if (user && user.role === 'customer') { %>
+              <a href="/cars/<%= car._id %>/book" class="btn btn-lg w-100 py-3" style="background: #fbbf24; color: #1e293b; font-weight: 600;">
+                <i class="bi bi-calendar-check me-2"></i>Đặt Xe Ngay
+              </a>
+            <% } else if (!user) { %>
+              <a href="/login?redirect=/cars/<%= car._id %>/book" class="btn btn-lg w-100 py-3" style="background: #fbbf24; color: #1e293b; font-weight: 600;">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Đăng Nhập Để Đặt Xe
+              </a>
+            <% } %>
+          <% } else if (user && user.role === 'customer') { %>
+            <button class="btn btn-secondary btn-lg w-100 py-3" disabled>
+              <i class="bi bi-x-circle me-2"></i>Xe Không Khả Dụng
+            </button>
+          <% } %>
+          
+          <!-- Policy -->
+          <div class="mt-4 pt-4 border-top">
+            <div class="row g-3 text-center">
+              <div class="col-6">
+                <i class="bi bi-truck d-block mb-1" style="color: var(--success);"></i>
+                <small>Giao xe tận nơi</small>
+              </div>
+              <div class="col-6">
+                <i class="bi bi-shield-check d-block mb-1" style="color: var(--success);"></i>
+                <small>Bảo hiểm đầy đủ</small>
+              </div>
+              <div class="col-6">
+                <i class="bi bi-arrow-repeat d-block mb-1" style="color: var(--success);"></i>
+                <small>Hủy miễn phí 24h</small>
+              </div>
+              <div class="col-6">
+                <i class="bi bi-headset d-block mb-1" style="color: var(--success);"></i>
+                <small>Hỗ trợ 24/7</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

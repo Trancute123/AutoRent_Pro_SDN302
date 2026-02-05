@@ -1,0 +1,122 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<div class="container py-4">
+  <%- include('../partials/alert') %>
+  
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2><i class="bi bi-calendar-check me-2"></i>Đơn đặt xe của tôi</h2>
+      <p class="text-muted mb-0">Quản lý các đơn đặt xe</p>
+    </div>
+    <a href="/cars" class="btn btn-primary">
+      <i class="bi bi-plus-lg me-1"></i>Đặt xe mới
+    </a>
+  </div>
+  
+  <!-- Filter -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <form action="/my-bookings" method="GET" class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label">Trạng thái</label>
+          <select class="form-select" name="status">
+            <option value="">Tất cả</option>
+            <% Object.entries(BOOKING_STATUS).forEach(([key, value]) => { %>
+            <option value="<%= value %>" <%= query.status === value ? 'selected' : '' %>><%= value %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Từ ngày</label>
+          <input type="date" class="form-control" name="startDate" value="<%= query.startDate || '' %>">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Đến ngày</label>
+          <input type="date" class="form-control" name="endDate" value="<%= query.endDate || '' %>">
+        </div>
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-search me-1"></i>Lọc
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Bookings List -->
+  <% if (bookings && bookings.length > 0) { %>
+    <% bookings.forEach(booking => { %>
+    <div class="card mb-3 shadow-sm">
+      <div class="card-body">
+        <div class="row align-items-center">
+          <div class="col-md-2">
+            <% 
+              let listCarImage = 'https://placehold.co/400x250/e2e8f0/64748b?text=Car';
+              if (booking.car?.images && booking.car.images.length > 0) {
+                listCarImage = booking.car.images[0];
+              } else if (booking.car?.brand) {
+                const brand = booking.car.brand.toLowerCase();
+                let model = booking.car.model ? booking.car.model.toLowerCase().replace(/\s+/g, '') : '';
+                // Xử lý VinFast VF models
+                if (brand === 'vinfast' && model.startsWith('vf')) {
+                  model = model.split(/\s+/)[0]; // Lấy vf5, vf6, vf8, vfe34...
+                } else {
+                  model = booking.car.model ? booking.car.model.toLowerCase().split(' ')[0] : '';
+                }
+                listCarImage = '/images/cars/' + brand + '-' + model + '.jpg';
+              }
+            %>
+            <img src="<%= listCarImage %>" class="img-fluid rounded" alt="Car" style="height: 80px; width: 100%; object-fit: cover;"
+                 onerror="this.onerror=null; this.src='https://placehold.co/200x80/e2e8f0/64748b?text=Car'">
+          </div>
+          <div class="col-md-4">
+            <h5 class="mb-1"><%= booking.car?.brand %> <%= booking.car?.model %></h5>
+            <p class="text-muted mb-1 small">
+              <i class="bi bi-card-text me-1"></i><%= booking.car?.licensePlate %>
+            </p>
+            <p class="mb-0 small">
+              <i class="bi bi-calendar me-1"></i>
+              <%= formatDate(booking.startDate) %> - <%= formatDate(booking.endDate) %>
+            </p>
+          </div>
+          <div class="col-md-2 text-center">
+            <span class="badge bg-<%= 
+              booking.status === 'pending' ? 'warning' :
+              booking.status === 'confirmed' ? 'info' :
+              booking.status === 'active' ? 'primary' :
+              booking.status === 'completed' ? 'success' :
+              'secondary'
+            %> fs-6">
+              <%= booking.status %>
+            </span>
+          </div>
+          <div class="col-md-2 text-center">
+            <div class="text-muted small">Tổng tiền</div>
+            <strong class="text-primary"><%= formatCurrency(booking.totalPrice) %></strong>
+          </div>
+          <div class="col-md-2 text-end">
+            <a href="/bookings/<%= booking._id %>" class="btn btn-outline-primary btn-sm">
+              Chi tiết <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <% }) %>
+    
+    <%- include('../partials/pagination') %>
+  <% } else { %>
+    <div class="text-center py-5">
+      <i class="bi bi-calendar-x text-muted" style="font-size: 5rem;"></i>
+      <h4 class="mt-3 text-muted">Chưa có đơn đặt xe nào</h4>
+      <p class="text-muted">Hãy tìm và đặt xe ngay hôm nay!</p>
+      <a href="/cars" class="btn btn-primary">
+        <i class="bi bi-car-front me-1"></i>Tìm xe
+      </a>
+    </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

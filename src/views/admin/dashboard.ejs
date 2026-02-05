@@ -1,0 +1,217 @@
+<%- include('../partials/head') %>
+<%- include('../partials/navbar') %>
+
+<div class="container-fluid py-4">
+  <%- include('../partials/alert') %>
+  
+  <h2 class="mb-4"><i class="bi bi-speedometer2 me-2"></i>Dashboard Admin</h2>
+  
+  <!-- Stats Cards -->
+  <div class="row g-4 mb-4">
+    <div class="col-xl-3 col-md-6">
+      <div class="card bg-primary text-white h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h3 class="mb-0"><%= userStats.total %></h3>
+              <span>Người dùng</span>
+            </div>
+            <i class="bi bi-people fs-1 opacity-50"></i>
+          </div>
+        </div>
+        <div class="card-footer bg-primary-dark">
+          <a href="/admin/users" class="text-white text-decoration-none small">
+            Xem chi tiết <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <div class="card bg-success text-white h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h3 class="mb-0"><%= carStats.total %></h3>
+              <span>Xe</span>
+            </div>
+            <i class="bi bi-car-front fs-1 opacity-50"></i>
+          </div>
+        </div>
+        <div class="card-footer bg-success-dark">
+          <a href="/admin/cars" class="text-white text-decoration-none small">
+            Xem chi tiết <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <div class="card bg-info text-white h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h3 class="mb-0"><%= bookingStats.total %></h3>
+              <span>Đơn đặt xe</span>
+            </div>
+            <i class="bi bi-calendar-check fs-1 opacity-50"></i>
+          </div>
+        </div>
+        <div class="card-footer bg-info-dark">
+          <a href="/admin/bookings" class="text-white text-decoration-none small">
+            Xem chi tiết <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <div class="card bg-warning text-white h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h3 class="mb-0"><%= formatCurrency(bookingStats.revenue?.totalRevenue || 0) %></h3>
+              <span>Doanh thu</span>
+            </div>
+            <i class="bi bi-currency-dollar fs-1 opacity-50"></i>
+          </div>
+        </div>
+        <div class="card-footer bg-warning-dark">
+          <span class="text-white small">
+            Từ <%= bookingStats.revenue?.count || 0 %> đơn hoàn thành
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Detailed Stats -->
+  <div class="row g-4">
+    <!-- User Stats -->
+    <div class="col-lg-4">
+      <div class="card h-100">
+        <div class="card-header">
+          <h5 class="mb-0"><i class="bi bi-people me-2"></i>Người dùng theo vai trò</h5>
+        </div>
+        <div class="card-body">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between">
+              <span><i class="bi bi-person me-2"></i>Khách hàng</span>
+              <span class="badge bg-primary rounded-pill"><%= userStats.byRole?.customer || 0 %></span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+              <span><i class="bi bi-car-front me-2"></i>Chủ xe</span>
+              <span class="badge bg-success rounded-pill"><%= userStats.byRole?.owner || 0 %></span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+              <span><i class="bi bi-shield me-2"></i>Admin</span>
+              <span class="badge bg-danger rounded-pill"><%= userStats.byRole?.admin || 0 %></span>
+            </li>
+          </ul>
+          <hr>
+          <div class="d-flex justify-content-between text-muted small">
+            <span>Hoạt động: <%= userStats.active || 0 %></span>
+            <span>Không hoạt động: <%= userStats.inactive || 0 %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Car Stats -->
+    <div class="col-lg-4">
+      <div class="card h-100">
+        <div class="card-header">
+          <h5 class="mb-0"><i class="bi bi-car-front me-2"></i>Xe theo trạng thái</h5>
+        </div>
+        <div class="card-body">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between">
+              <span><i class="bi bi-hourglass me-2"></i>Chờ duyệt</span>
+              <span class="badge bg-warning rounded-pill"><%= carStats.byStatus?.pending || 0 %></span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+              <span><i class="bi bi-check-circle me-2"></i>Sẵn sàng</span>
+              <span class="badge bg-success rounded-pill"><%= carStats.byStatus?.available || 0 %></span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+              <span><i class="bi bi-calendar-check me-2"></i>Đang thuê</span>
+              <span class="badge bg-info rounded-pill"><%= carStats.byStatus?.rented || 0 %></span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+              <span><i class="bi bi-tools me-2"></i>Bảo trì</span>
+              <span class="badge bg-secondary rounded-pill"><%= carStats.byStatus?.maintenance || 0 %></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Booking Stats -->
+    <div class="col-lg-4">
+      <div class="card h-100">
+        <div class="card-header">
+          <h5 class="mb-0"><i class="bi bi-calendar me-2"></i>Đơn đặt theo trạng thái</h5>
+        </div>
+        <div class="card-body">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between">
+              <span><i class="bi bi-hourglass me-2"></i>Chờ xác nhận</span>
+              <span class="badge bg-warning rounded-pill"><%= bookingStats.byStatus?.pending || 0 %></span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+              <span><i class="bi bi-check me-2"></i>Đã xác nhận</span>
+              <span class="badge bg-info rounded-pill"><%= bookingStats.byStatus?.confirmed || 0 %></span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+              <span><i class="bi bi-play me-2"></i>Đang thuê</span>
+              <span class="badge bg-primary rounded-pill"><%= bookingStats.byStatus?.active || 0 %></span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+              <span><i class="bi bi-check-circle me-2"></i>Hoàn thành</span>
+              <span class="badge bg-success rounded-pill"><%= bookingStats.byStatus?.completed || 0 %></span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+              <span><i class="bi bi-x-circle me-2"></i>Đã hủy</span>
+              <span class="badge bg-danger rounded-pill"><%= bookingStats.byStatus?.cancelled || 0 %></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Quick Actions -->
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0"><i class="bi bi-lightning me-2"></i>Thao tác nhanh</h5>
+        </div>
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-3">
+              <a href="/admin/cars?status=pending" class="btn btn-outline-warning w-100">
+                <i class="bi bi-hourglass me-2"></i>Xe chờ duyệt (<%= carStats.byStatus?.pending || 0 %>)
+              </a>
+            </div>
+            <div class="col-md-3">
+              <a href="/admin/bookings?status=pending" class="btn btn-outline-info w-100">
+                <i class="bi bi-calendar-event me-2"></i>Đơn chờ xử lý (<%= bookingStats.byStatus?.pending || 0 %>)
+              </a>
+            </div>
+            <div class="col-md-3">
+              <a href="/admin/users" class="btn btn-outline-primary w-100">
+                <i class="bi bi-people me-2"></i>Quản lý người dùng
+              </a>
+            </div>
+            <div class="col-md-3">
+              <a href="/admin/cars" class="btn btn-outline-success w-100">
+                <i class="bi bi-car-front me-2"></i>Quản lý xe
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>
