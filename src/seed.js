@@ -9,8 +9,8 @@ import Car from "./models/Car.js";
 import Booking from "./models/Booking.js";
 import Contract from "./models/Contract.js";
 
-const MONGODB_URI =
-  process.env.MONGODB_URI || "mongodb://localhost:27017/autorent";
+const MONGODB_URI = process.env.MONGO_URI;
+if (!MONGODB_URI) throw new Error("Missing MONGO_URI in .env");
 
 async function seed() {
   try {
