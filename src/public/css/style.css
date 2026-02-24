@@ -2,7 +2,6 @@
 
 /* Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap');
-
 /* ============================================
    CSS VARIABLES
 ============================================ */
@@ -18,7 +17,7 @@
   --primary-700: #152540;
   --primary-800: #0f1b2d;
   --primary-900: #0a1221;
-  
+
   /* Accent Colors */
   --success: #10b981;
   --success-light: #d1fae5;
@@ -28,12 +27,12 @@
   --danger-light: #fee2e2;
   --info: #06b6d4;
   --info-light: #cffafe;
-  
+
   /* VinFast Green */
   --vinfast: #00a651;
   --vinfast-light: #00c853;
   --vinfast-bg: #e8f5e9;
-  
+
   /* Neutral Colors */
   --gray-50: #f8fafc;
   --gray-100: #f1f5f9;
@@ -45,7 +44,7 @@
   --gray-700: #334155;
   --gray-800: #1e293b;
   --gray-900: #0f172a;
-  
+
   /* Gradients */
   --gradient-primary: linear-gradient(135deg, #1e3a5f 0%, #2d4a6f 100%);
   --gradient-blue: linear-gradient(135deg, #1e3a5f 0%, #2d4a6f 50%, #3d5a7f 100%);
@@ -53,7 +52,7 @@
   --gradient-vinfast: linear-gradient(135deg, #00a651 0%, #00c853 100%);
   --gradient-gold: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
   --gradient-sunset: linear-gradient(135deg, #f472b6 0%, #fb923c 100%);
-  
+
   /* Shadows */
   --shadow-xs: 0 1px 2px rgba(0,0,0,0.05);
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
@@ -64,7 +63,7 @@
   --shadow-inner: inset 0 2px 4px rgba(0,0,0,0.06);
   --shadow-primary: 0 10px 40px -10px rgba(37, 99, 235, 0.5);
   --shadow-card: 0 0 0 1px rgba(0,0,0,0.05), 0 10px 40px -10px rgba(0,0,0,0.1);
-  
+
   /* Border Radius */
   --radius-sm: 6px;
   --radius: 8px;
@@ -73,7 +72,7 @@
   --radius-xl: 24px;
   --radius-2xl: 32px;
   --radius-full: 9999px;
-  
+
   /* Transitions */
   --transition-fast: 150ms ease;
   --transition: 250ms ease;
@@ -269,6 +268,42 @@ img {
   padding: 4rem 0;
 }
 
+/* ===== HERO VIDEO BACKGROUND (ADDED) ===== */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transform: scale(1.05);
+}
+
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    rgba(10, 18, 33, 0.85) 0%,
+    rgba(10, 18, 33, 0.75) 40%,
+    rgba(10, 18, 33, 0.55) 70%,
+    rgba(10, 18, 33, 0.3) 100%
+  );
+  backdrop-filter: blur(2px);
+}
+
+/* content nổi trên video */
+.hero-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* đưa before/after lên trên video nhưng dưới content */
+.hero-section::before,
+.hero-section::after {
+  z-index: 1;
+}
+
 .hero-section::before {
   content: '';
   position: absolute;
@@ -316,27 +351,28 @@ img {
 }
 
 .hero-title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -1.5px;
-  color: white;
-  margin-bottom: 1.5rem;
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: #ffffff;
+  margin-bottom: 1.2rem;
+  text-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
-
 .hero-title .highlight {
-  background: var(--gradient-gold);
+  background: linear-gradient(135deg, #ffcc4d 0%, #ff9f1c 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .hero-subtitle {
-  font-size: 1.125rem;
-  color: rgba(255,255,255,0.7);
-  max-width: 480px;
-  margin-bottom: 2rem;
+  font-size: 1.15rem;
+  color: rgba(255,255,255,0.85);
+  max-width: 520px;
+  margin-bottom: 2.2rem;
   line-height: 1.8;
+  font-weight: 400;
 }
 
 .hero-buttons {
@@ -345,7 +381,22 @@ img {
   flex-wrap: wrap;
 }
 
-.hero-buttons .btn-primary,
+.hero-buttons .btn-primary {
+  background: linear-gradient(135deg, #ffb703 0%, #fb8500 100%) !important;
+  border: none !important;
+  color: #0f172a !important;
+  font-weight: 700;
+  padding: 1rem 2.2rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  box-shadow: 0 15px 40px rgba(251, 133, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.hero-buttons .btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(251, 133, 0, 0.6);
+}
 .btn-hero-primary {
   background: var(--gradient-gold) !important;
   border: none !important;
@@ -384,8 +435,8 @@ img {
 .hero-stats {
   display: flex;
   gap: 3rem;
-  margin-top: 4rem;
-  padding-top: 3rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
   border-top: 1px solid rgba(255,255,255,0.1);
 }
 
@@ -394,15 +445,12 @@ img {
 }
 
 .stat-number {
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: white;
+  font-size: 2.7rem;
+  font-weight: 900;
+  color: #ffb703;
   line-height: 1;
-  margin-bottom: 0.375rem;
-  background: var(--gradient-gold);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  margin-bottom: 0.3rem;
+  letter-spacing: -1px;
 }
 
 .stat-label {
@@ -1333,16 +1381,16 @@ img {
     min-height: auto;
     padding: 4rem 0;
   }
-  
+
   .hero-stats {
     gap: 2rem;
     flex-wrap: wrap;
   }
-  
+
   .hero-visual {
     display: none;
   }
-  
+
   .search-section {
     margin-top: -2rem;
     padding: 1.5rem;
@@ -1353,35 +1401,35 @@ img {
   .hero-title {
     font-size: 2.25rem;
   }
-  
+
   .hero-stats {
     gap: 1.5rem;
   }
-  
+
   .stat-number {
     font-size: 2rem;
   }
-  
+
   .section-title {
     font-size: 1.5rem;
   }
-  
+
   .features-section {
     padding: 4rem 0;
   }
-  
+
   .feature-card {
     padding: 1.5rem;
   }
-  
+
   .navbar-brand {
     font-size: 1.25rem;
   }
-  
+
   .card-body {
     padding: 1rem;
   }
-  
+
   .auth-card {
     padding: 2rem;
   }
@@ -1484,4 +1532,181 @@ a, button, .btn, .card, .form-control, .form-select {
 .spec-box.electric-box {
   background: rgba(16, 185, 129, 0.1);
   border-color: rgba(16, 185, 129, 0.2);
+}
+
+/* Ẩn icon xe mờ (bạn muốn bỏ) */
+.hero-car-icon {
+  display: none !important;
+}
+
+/* =========================================================
+   TYPOGRAPHY NORMALIZE (FIX XUNG ĐỘT FONT / SIZE)
+   - ép body = Be Vietnam Pro
+   - ép heading + title = Cinzel
+   - normalize size để không bị to/nhỏ lộn xộn
+========================================================= */
+body,
+button, input, select, textarea,
+.navbar, .nav-link, .dropdown-item,
+.btn, .badge, .form-label, .form-control, .form-select,
+.table, .card, .alert {
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6,
+.hero-title, .section-title, .page-header h1,
+.auth-header h1, .car-detail-title,
+.footer h5 {
+  font-family: 'Cinzel','Be Vietnam Pro',serif !important;
+  letter-spacing: -0.2px;
+}
+
+/* normalize size cho những chỗ hay bị lệch */
+.hero-title {
+  font-size: clamp(2.6rem, 4.8vw, 4.1rem) !important;
+  line-height: 1.08 !important;
+}
+.section-title {
+  font-size: clamp(2rem, 3.1vw, 2.85rem) !important;
+  line-height: 1.15 !important;
+}
+.page-header h1 {
+  font-size: clamp(1.7rem, 2.6vw, 2.35rem) !important;
+  line-height: 1.18 !important;
+}
+.auth-header h1 {
+  font-size: 1.8rem !important;
+  line-height: 1.2 !important;
+}
+
+/* =========================================================
+   LUXURY THEME OVERRIDE (Black + Gold)
+   - chỉ đổi màu + typography feel, giữ nguyên layout
+========================================================= */
+:root{
+  --lux-black-1:#05060a;
+  --lux-black-2:#0b1020;
+  --lux-gold-1:#f7d26a; /* champagne */
+  --lux-gold-2:#d8a93a;
+  --lux-white:#f5f7ff;
+  --lux-muted:rgba(245,247,255,.78);
+
+  /* override hệ thống màu đang dùng để toàn site tự đổi */
+  --primary-500: #d8a93a;
+  --primary-600: #c99a2f;
+  --primary-700: #b88923;
+
+  --gradient-dark: linear-gradient(135deg, var(--lux-black-2) 0%, var(--lux-black-1) 100%);
+  --gradient-gold: linear-gradient(135deg, var(--lux-gold-1) 0%, var(--lux-gold-2) 100%);
+  --gradient-blue: linear-gradient(135deg, var(--lux-gold-1) 0%, var(--lux-gold-2) 100%);
+
+  --shadow-primary: 0 18px 55px rgba(216,169,58,.28);
+}
+
+/* Navbar luxury */
+.navbar{
+  background: linear-gradient(180deg, rgba(5,6,10,.92) 0%, rgba(11,16,32,.72) 100%) !important;
+  border-bottom: 1px solid rgba(247,210,106,.14) !important;
+}
+.navbar-brand{
+  color: rgba(245,247,255,.95) !important;
+}
+.navbar-brand i{
+  background: var(--gradient-gold) !important;
+  -webkit-background-clip:text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.navbar .nav-link{
+  color: rgba(245,247,255,.82) !important;
+}
+.navbar .nav-link:hover{
+  background: rgba(247,210,106,.10) !important;
+}
+.navbar .nav-link.active{
+  background: rgba(247,210,106,.14) !important;
+}
+.navbar .nav-link.active::after{
+  background: var(--gradient-gold) !important;
+}
+
+/* Hero overlay + text */
+.hero-video-overlay{
+  background: linear-gradient(
+    110deg,
+    rgba(5,6,10,.90) 0%,
+    rgba(5,6,10,.82) 45%,
+    rgba(5,6,10,.55) 75%,
+    rgba(5,6,10,.30) 100%
+  ) !important;
+}
+.hero-badge{
+  border: 1px solid rgba(247,210,106,.18) !important;
+  background: rgba(255,255,255,.06) !important;
+  color: rgba(245,247,255,.90) !important;
+}
+.hero-badge i{ color: var(--lux-gold-1) !important; }
+
+.hero-title{
+  color: var(--lux-white) !important;
+  text-shadow: 0 18px 40px rgba(0,0,0,.55) !important;
+}
+.hero-title .highlight{
+  background: var(--gradient-gold) !important;
+  -webkit-background-clip:text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.hero-subtitle{
+  color: var(--lux-muted) !important;
+}
+
+/* Buttons */
+.hero-buttons .btn-primary,
+.btn-hero-primary,
+.btn-warning{
+  background: var(--gradient-gold) !important;
+  border: 1px solid rgba(247,210,106,.22) !important;
+  color: #101318 !important;
+  box-shadow: var(--shadow-primary) !important;
+}
+.hero-buttons .btn-outline-light{
+  border: 1px solid rgba(247,210,106,.35) !important;
+  background: rgba(255,255,255,.04) !important;
+}
+.hero-buttons .btn-outline-light:hover{
+  background: rgba(247,210,106,.10) !important;
+  border-color: rgba(247,210,106,.55) !important;
+}
+
+/* Stats */
+.stat-number{ color: var(--lux-gold-1) !important; }
+.stat-label{ color: rgba(245,247,255,.65) !important; }
+
+/* Search button */
+.btn-search,
+.btn-gradient{
+  background: var(--gradient-gold) !important;
+  color: #101318 !important;
+  box-shadow: var(--shadow-primary) !important;
+}
+.btn-search:hover,
+.btn-gradient:hover{
+  box-shadow: 0 28px 75px rgba(216,169,58,.42) !important;
+}
+
+/* Links */
+a{ color: var(--primary-600) !important; }
+a:hover{ color: var(--primary-700) !important; }
+
+/* Ensure hero car icon stays off */
+.hero-car-icon{ display:none !important; }  
+/* FIX FONT CONFLICT: dùng Times New Roman cho heading */
+h1, h2, h3, h4, h5, h6,
+.hero-title,
+.section-title,
+.page-header h1,
+.auth-header h1,
+.car-detail-title,
+.navbar-brand {
+  font-family: "Times New Roman", Times, serif !important;
+  font-weight: 700; /* hoặc 800 nếu bạn muốn dày hơn */
 }
